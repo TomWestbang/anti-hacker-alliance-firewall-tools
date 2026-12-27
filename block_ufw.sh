@@ -7,7 +7,7 @@ WINDOW="24h" # Options: 24h (Free/Pro/Business) or 7d (Pro/Business)
 TMP_SCRIPT="/tmp/aha_ufw_rules.sh"
 
 curl -s -f -H "X-API-Key: $API_KEY" \
-  "https://anti-hacker-alliance.com/api/feed.php?window=7&format=ufw" \
+  "https://anti-hacker-alliance.com/api/feed.php?window=${WINDOW}&format=ufw" \
   -o "$TMP_SCRIPT"
 
 if [ -s "$TMP_SCRIPT" ] && grep -q "ufw deny" "$TMP_SCRIPT"; then
