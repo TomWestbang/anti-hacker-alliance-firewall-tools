@@ -7,7 +7,7 @@ TARGET_HTACCESS="/var/www/html/.htaccess"
 TMP_FILE="/tmp/aha_htaccess.tmp"
 
 curl -s -f -H "X-API-Key: $API_KEY" \
-  "https://anti-hacker-alliance.com" \
+  "https://anti-hacker-alliance.com/api/feed.php?window=7d&format=htaccess" \
   -o "$TMP_FILE"
 
 if [ -s "$TMP_FILE" ] && grep -q "Require not ip" "$TMP_FILE"; then
